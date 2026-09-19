@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7c1029">
+<meta name="description" content="THE AKKI — First-year B.Tech CSE student, programmer and aspiring software developer.">
+<title>THE AKKI | Pirate Code Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+:root{--red:#8e1731;--red-light:#d83d50;--cream:#fff4d5;--gold:#ffd66b;--glass:rgba(255,255,255,.09);--border:rgba(255,255,255,.19)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--cream);font-family:'Poppins',sans-serif;background:radial-gradient(ellipse at 85% 15%,#b83246 0%,transparent 38%),radial-gradient(ellipse at 10% 80%,#501024 0%,transparent 45%),linear-gradient(135deg,#210713,#76152c 50%,#300a19);overflow-x:hidden}
+.background{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.orb{position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,110,110,.13);filter:blur(65px);animation:float 10s ease-in-out infinite alternate}.orb.one{top:5%;left:-100px}.orb.two{bottom:0;right:-100px;animation-delay:-5s}
+@keyframes float{to{transform:translate(100px,90px) scale(1.3)}}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff4d5 1px,transparent 1px),radial-gradient(#ffd66b 1px,transparent 1px);background-size:90px 90px,145px 145px;background-position:0 0,45px 60px;opacity:.13;animation:starMove 35s linear infinite}
+@keyframes starMove{to{background-position:180px 180px,245px 260px}}
+header{position:sticky;top:12px;z-index:100;width:min(1100px,94%);margin:15px auto 35px}
+.navbar{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 22px;border:1px solid var(--border);border-radius:22px;background:rgba(35,8,20,.68);backdrop-filter:blur(22px);box-shadow:0 12px 40px #16030b55}
+.logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:19px;color:var(--gold);white-space:nowrap}.logo span{color:var(--cream)}
+nav{display:flex;flex-wrap:wrap;gap:7px}nav button{border:1px solid transparent;border-radius:12px;padding:10px 14px;color:#f7e7e0;background:transparent;font:inherit;font-size:12px;cursor:pointer;transition:.3s}
+nav button:hover,nav button.active{background:rgba(255,255,255,.13);border-color:var(--border);color:var(--gold);box-shadow:0 0 18px #ffb84d22}
+.container{width:min(1100px,92%);margin:auto}.glass{background:var(--glass);border:1px solid var(--border);border-radius:25px;backdrop-filter:blur(18px);box-shadow:0 18px 50px #16030b35}
+.panel{display:none;animation:enter .5s ease both}.panel.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero{min-height:460px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:35px;padding:clamp(25px,5vw,65px);position:relative;overflow:hidden}
+.hero::after{content:"☠";position:absolute;right:-15px;bottom:-95px;font-size:310px;color:rgba(255,255,255,.025);pointer-events:none}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:17px}
+h1{font-family:'Orbitron',sans-serif;font-size:clamp(38px,6vw,76px);line-height:1.12;font-weight:900;letter-spacing:-3px}h1 span{display:block;color:var(--gold);text-shadow:0 0 35px #ffcf6b33}
+.hero h2{font-size:clamp(17px,2vw,22px);margin:20px 0 12px;font-weight:500}
+.description{color:#f3d9d9;line-height:1.9;font-size:14px;max-width:570px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:13px 19px;border-radius:13px;border:1px solid var(--border);color:var(--cream);text-decoration:none;background:rgba(255,255,255,.08);font:inherit;font-size:13px;cursor:pointer;transition:.3s}
+.btn.primary{background:var(--gold);color:#421021;font-weight:700;border-color:var(--gold)}.btn:hover{transform:translateY(-4px);box-shadow:0 8px 25px #ffb84d28}
+.pirate-card{min-height:280px;display:grid;place-items:center;position:relative}
+.pirate-emblem{width:210px;height:210px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffe3a866;background:radial-gradient(circle,#e34b5430,#210713aa);box-shadow:0 0 70px #ffb84d15,inset 0 0 45px #ffb84d12;animation:bob 4s ease-in-out infinite}
+.pirate-emblem span{font-size:105px;filter:drop-shadow(0 10px 20px #0006)}
+@keyframes bob{50%{transform:translateY(-13px) rotate(3deg)}}
+.floating-tag{position:absolute;padding:10px 14px;background:rgba(255,255,255,.10);border:1px solid var(--border);border-radius:14px;backdrop-filter:blur(15px);font-size:11px;animation:bob 5s ease-in-out infinite}
+.tag-top{top:12%;right:0}.tag-bottom{bottom:12%;left:0;animation-delay:-2s}
+.section-heading{margin:15px 0 25px}.section-heading h2{font-family:'Orbitron',sans-serif;font-size:clamp(24px,4vw,36px)}
+.section-heading p{color:#e6c6ca;font-size:13px;margin-top:9px;line-height:1.8}
+.content-card{padding:clamp(22px,4vw,40px)}.content-card h3{font-size:19px;margin-bottom:15px;color:var(--gold)}
+.content-card p{color:#f1dfe0;font-size:14px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.info-card{padding:23px;transition:.3s}.info-card:hover{transform:translateY(-5px);border-color:#ffd66b88;background:rgba(255,255,255,.13)}
+.icon{font-size:30px;margin-bottom:13px}.info-card h3{color:var(--gold);font-size:16px;margin-bottom:9px}.info-card p{color:#ead4d8;font-size:13px;line-height:1.8}
+.skill-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:22px}
+.skill{display:flex;align-items:center;gap:13px;padding:17px;background:rgba(255,255,255,.06);border:1px solid #ffffff16;border-radius:16px;transition:.3s}
+.skill:hover{background:#ffffff12;transform:scale(1.02)}.skill .symbol{font-size:25px}.skill strong{font-size:13px;display:block}.skill small{color:#d7b9c0;font-size:11px}
+.timeline{margin-top:25px;border-left:2px solid #ffd66b66;padding-left:25px}.timeline-item{position:relative;margin-bottom:27px}
+.timeline-item::before{content:"";position:absolute;left:-32px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 15px #ffd66b77}
+.timeline-item h3{font-size:15px;color:var(--gold)}.timeline-item p{margin-top:6px;font-size:13px;line-height:1.8;color:#ead4d8}
+.profile-card{padding:25px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.profile-card .icon{font-size:38px}.profile-card h3{color:var(--gold)}.profile-card p{font-size:13px;line-height:1.8;color:#ead4d8}.profile-card .btn{margin-top:auto}
+.note{margin-top:20px;font-size:12px;color:#d9bdc3;line-height:1.8}
+footer{text-align:center;padding:30px 12px 40px;color:#d7b9c0;font-size:12px}footer strong{color:var(--gold)}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:15px 0}.footer-links a{color:var(--cream);text-decoration:none}.footer-links a:hover{color:var(--gold)}
+@media(max-width:700px){header{top:7px;margin-top:8px}.navbar{flex-direction:column;padding:14px;gap:12px}nav{justify-content:center;gap:5px}nav button{padding:9px 11px;font-size:11px}.hero{grid-template-columns:1fr;text-align:center;gap:5px;padding:30px 22px}.hero .description{margin-inline:auto}.actions{justify-content:center}.pirate-card{min-height:230px}.pirate-emblem{width:165px;height:165px}.pirate-emblem span{font-size:80px}.tag-top{right:3%}.tag-bottom{left:3%}.grid,.skill-list{grid-template-columns:1fr}h1{letter-spacing:-2px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="background"><div class="stars"></div><div class="orb one"></div><div class="orb two"></div></div>
+<header><div class="navbar">
+<div class="logo">☠ THE <span>AKKI</span></div>
+<nav role="tablist" aria-label="Portfolio sections">
+<button class="active" role="tab" aria-selected="true" data-tab="home">⌂ Home</button>
+<button role="tab" aria-selected="false" data-tab="about">About</button>
+<button role="tab" aria-selected="false" data-tab="skills">Skills</button>
+<button role="tab" aria-selected="false" data-tab="journey">Journey</button>
+<button role="tab" aria-selected="false" data-tab="profiles">Profiles</button>
+</nav></div></header>
+<main class="container">
+<section id="home" class="panel active" role="tabpanel" tabindex="0">
+<div class="hero glass"><div>
+<div class="eyebrow">⚓ Welcome to my digital world</div><h1>THE <span>AKKI</span></h1>
+<h2>First-Year B.Tech CSE Student</h2>
+<p class="description">Exploring the world of code, building new skills, and chasing my dream of becoming a software developer. Every line of code is another step in my journey.</p>
+<div class="actions"><button class="btn primary" data-go="about">Discover My Story ↗</button><button class="btn" data-go="profiles">🌐 My Profiles</button></div>
+</div><div class="pirate-card"><div class="pirate-emblem"><span>☠</span></div><div class="floating-tag tag-top">⚡ Code • Learn • Repeat</div><div class="floating-tag tag-bottom">🏴‍☠️ Dreaming Big</div></div></div>
+<div class="grid">
+<article class="glass info-card"><div class="icon">🎓</div><h3>My Education</h3><p>First-year Bachelor of Technology student in Computer Science and Engineering.</p></article>
+<article class="glass info-card"><div class="icon">🚀</div><h3>My Mission</h3><p>Learn programming, solve problems, build projects, and explore emerging technologies.</p></article>
+</div></section>
+<section id="about" class="panel" role="tabpanel" tabindex="0" hidden>
+<div class="section-heading"><div class="eyebrow">01 / The person behind the code</div><h2>About Me</h2><p>Every great journey begins with curiosity.</p></div>
+<div class="glass content-card"><h3>Hey, I'm THE AKKI 👋</h3>
+<p>I am a first-year B.Tech Computer Science and Engineering student with a strong interest in software development, programming, and emerging technologies.</p><br>
+<p>I enjoy exploring new concepts, improving my problem-solving skills, and learning how technology can turn creative ideas into real-world solutions. I am currently building my programming foundation one step at a time.</p><br>
+<p>My goal is to keep learning, work on meaningful projects, and grow into a skilled software developer.</p></div>
+<div class="grid"><article class="glass info-card"><div class="icon">💡</div><h3>My Interests</h3><p>Software development, coding, algorithms, web technologies, and problem solving.</p></article>
+<article class="glass info-card"><div class="icon">🔥</div><h3>My Mindset</h3><p>Stay curious, keep practicing, learn from mistakes, and improve with every project.</p></article></div>
+</section>
+<section id="skills" class="panel" role="tabpanel" tabindex="0" hidden>
+<div class="section-heading"><div class="eyebrow">02 / My developer toolkit</div><h2>Currently Learning</h2><p>Building my foundation in programming and computer science.</p></div>
+<div class="glass content-card"><h3>⚡ Skills in Progress</h3><div class="skill-list">
+<div class="skill"><span class="symbol">💻</span><div><strong>C / C++</strong><small>Programming fundamentals</small></div></div>
+<div class="skill"><span class="symbol">🐍</span><div><strong>Python</strong><small>Programming and scripting</small></div></div>
+<div class="skill"><span class="symbol">🧠</span><div><strong>Data Structures & Algorithms</strong><small>Logic and problem solving</small></div></div>
+<div class="skill"><span class="symbol">🌐</span><div><strong>HTML, CSS & JavaScript</strong><small>Frontend web development</small></div></div>
+<div class="skill"><span class="symbol">🐙</span><div><strong>Git & GitHub</strong><small>Version control and collaboration</small></div></div>
+<div class="skill"><span class="symbol">🧩</span><div><strong>Problem Solving</strong><small>Logical thinking and practice</small></div></div>
+</div></div></section>
+<section id="journey" class="panel" role="tabpanel" tabindex="0" hidden>
+<div class="section-heading"><div class="eyebrow">03 / My adventure</div><h2>Learning Journey</h2><p>From learning the basics to building my own digital projects.</p></div>
+<div class="glass content-card"><h3>🗺️ My Roadmap</h3><div class="timeline">
+<div class="timeline-item"><h3>01 — Programming Foundations</h3><p>Learning C/C++ and Python, understanding programming concepts, and practicing logic.</p></div>
+<div class="timeline-item"><h3>02 — Web Development</h3><p>Exploring HTML, CSS, and JavaScript to create interactive and responsive websites.</p></div>
+<div class="timeline-item"><h3>03 — DSA & Problem Solving</h3><p>Studying data structures and algorithms while practicing coding challenges.</p></div>
+<div class="timeline-item"><h3>04 — Projects & Growth</h3><p>Applying my knowledge to personal projects, improving my GitHub profile, and learning new technologies.</p></div>
+</div></div></section>
+<section id="profiles" class="panel" role="tabpanel" tabindex="0" hidden>
+<div class="section-heading"><div class="eyebrow">04 / Find me online</div><h2>My Profiles</h2><p>Connect with me and follow my coding journey.</p></div>
+<div class="grid">
+<article class="glass profile-card"><div class="icon">💼</div><h3>LinkedIn</h3><p>Connect with me professionally and follow my learning journey as a CSE student.</p><a class="btn primary" href="https://www.linkedin.com/me?trk=p_mwlite_feed-secondary_nav" target="_blank" rel="noopener noreferrer">Visit LinkedIn ↗</a></article>
+<article class="glass profile-card"><div class="icon">💻</div><h3>LeetCode</h3><p>Explore my coding profile and follow my journey in programming and problem solving.</p><a class="btn primary" href="https://leetcode.com/u/911akkii" target="_blank" rel="noopener noreferrer">Visit LeetCode ↗</a></article>
+<article class="glass profile-card"><div class="icon">🐙</div><h3>GitHub</h3><p>My future home for code, personal projects, and open-source learning.</p><span class="btn">GitHub profile coming soon</span></article>
+</div><p class="note">GitHub profile link can be added once you share your username or profile URL.</p>
+</section>
+</main>
+<footer><div>🏴‍☠️ <strong>THE AKKI</strong></div><div class="footer-links"><a href="#" data-go="home">Home</a><a href="#" data-go="about">About</a><a href="#" data-go="skills">Skills</a><a href="#" data-go="profiles">Profiles</a></div><p>Built with code, curiosity & a pirate's dream.</p><p style="margin-top:8px">© <span id="year"></span> THE AKKI</p></footer>
+<script>
+const tabs=document.querySelectorAll("[data-tab]");
+const panels=document.querySelectorAll(".panel");
+function showTab(id){
+  panels.forEach(panel=>{const active=panel.id===id;panel.classList.toggle("active",active);panel.hidden=!active;});
+  tabs.forEach(tab=>{const active=tab.dataset.tab===id;tab.classList.toggle("active",active);tab.setAttribute("aria-selected",active);tab.tabIndex=active?0:-1;});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+tabs.forEach((tab,index)=>{
+  tab.addEventListener("click",()=>showTab(tab.dataset.tab));
+  tab.addEventListener("keydown",event=>{
+    if(!["ArrowRight","ArrowLeft","Home","End"].includes(event.key))return;
+    event.preventDefault();let next=index;
+    if(event.key==="ArrowRight")next=(index+1)%tabs.length;
+    else if(event.key==="ArrowLeft")next=(index-1+tabs.length)%tabs.length;
+    else if(event.key==="Home")next=0;else next=tabs.length-1;
+    showTab(tabs[next].dataset.tab);tabs[next].focus();
+  });
+});
+document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();showTab(button.dataset.go);}));
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
